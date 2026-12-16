@@ -43,7 +43,7 @@ pip3 install -r ./molecule/requirements.txt
 
 ## Scenarios
 
-Currently there is one testing scenario available.
+Currently these testing scenarios are available:
 
 ### `default`
 
@@ -61,6 +61,10 @@ Here is a synopsis of what a successful run proves. Check the scenario itself fo
 - listmonk creates a list and a subscriber over the admin API, reads them back, and cross-checks the row in Postgres
 
 The scenario deliberately runs listmonk on a port and against a database name that are not its defaults, so that a configuration file which never reached the process would show up as a failure rather than as a pass.
+
+### `default-stale-container`
+
+Tests that listmonk is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
 
 ## Running
 
